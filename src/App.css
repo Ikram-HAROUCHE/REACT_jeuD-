@@ -1,0 +1,1481 @@
+/* =========================================================
+   🎲 DICE GAME — NEON DARK PRO
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+
+  --bg-dark: #020617;
+
+  --bg-card: rgba(15, 23, 42, 0.78);
+
+  --primary: #6366f1;
+
+  --primary-light: #818cf8;
+
+  --secondary: #a855f7;
+
+  --cyan: #22d3ee;
+
+  --pink: #ec4899;
+
+  --green: #22c55e;
+
+  --text: #f8fafc;
+
+  --text-muted: #94a3b8;
+
+  --border: rgba(129, 140, 248, 0.25);
+
+  --shadow:
+    0 25px 80px rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  min-height: 100vh;
+
+  color: var(--text);
+
+  overflow-x: hidden;
+
+  background:
+
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(99, 102, 241, 0.18),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(168, 85, 247, 0.18),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(34, 211, 238, 0.12),
+      transparent 35%
+    ),
+
+    #020617;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   BACKGROUND LIGHT 1
+   ========================================================= */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  width: 450px;
+
+  height: 450px;
+
+  left: -200px;
+
+  top: 20%;
+
+  background: #6366f1;
+
+  opacity: 0.08;
+
+  filter: blur(120px);
+
+  border-radius: 50%;
+
+  animation:
+    floatingLight 8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   BACKGROUND LIGHT 2
+   ========================================================= */
+
+body::after {
+
+  content: "";
+
+  position: fixed;
+
+  width: 400px;
+
+  height: 400px;
+
+  right: -150px;
+
+  bottom: 10%;
+
+  background: #a855f7;
+
+  opacity: 0.08;
+
+  filter: blur(120px);
+
+  border-radius: 50%;
+
+  animation:
+    floatingLight 10s ease-in-out infinite reverse;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+#root {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 40px 20px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   GAME CARD
+   ========================================================= */
+
+.game {
+
+  width: 460px;
+
+  padding: 42px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 41, 59, 0.85),
+      rgba(15, 23, 42, 0.72)
+    );
+
+  border: 1px solid var(--border);
+
+  border-radius: 28px;
+
+  text-align: center;
+
+  box-shadow:
+
+    var(--shadow),
+
+    0 0 80px
+    rgba(99, 102, 241, 0.12),
+
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(20px);
+
+  -webkit-backdrop-filter: blur(20px);
+
+  animation:
+    gameAppear 0.8s cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+/* =========================================================
+   ANIMATED CARD BORDER
+   ========================================================= */
+
+.game::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: -2px;
+  left: -2px;
+
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent 20%,
+      rgba(99, 102, 241, 0.8),
+      rgba(168, 85, 247, 0.8),
+      rgba(34, 211, 238, 0.8),
+      transparent 80%
+    );
+
+  background-size: 300% 300%;
+
+  animation:
+    borderAnimation 7s linear infinite;
+
+  z-index: -2;
+}
+
+
+/* =========================================================
+   CARD INNER COVER
+   ========================================================= */
+
+.game::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 1px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 41, 59, 0.96),
+      rgba(15, 23, 42, 0.96)
+    );
+
+  border-radius: 27px;
+
+  z-index: -1;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.game h1 {
+
+  font-size: 38px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  margin-bottom: 10px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff,
+      #a5b4fc,
+      #c084fc,
+      #67e8f9
+    );
+
+  background-size: 250% auto;
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+
+  animation:
+    titleGradient 5s linear infinite;
+
+  text-shadow:
+    0 0 30px
+    rgba(129, 140, 248, 0.15);
+}
+
+
+/* =========================================================
+   SUBTITLE
+   ========================================================= */
+
+.subtitle {
+
+  color: var(--text-muted);
+
+  font-size: 15px;
+
+  margin-bottom: 18px;
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+#choix {
+
+  width: 100%;
+
+  padding: 15px 18px;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.95),
+      rgba(30, 41, 59, 0.8)
+    );
+
+  color: white;
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.3);
+
+  border-radius: 14px;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  outline: none;
+
+  transition:
+    0.3s ease;
+
+  box-shadow:
+    inset 0 1px 0
+    rgba(255,255,255,0.05),
+
+    0 8px 25px
+    rgba(0,0,0,0.2);
+}
+
+
+/* SELECT HOVER */
+
+#choix:hover {
+
+  border-color: var(--primary-light);
+
+  box-shadow:
+
+    0 0 0 3px
+    rgba(99, 102, 241, 0.08),
+
+    0 0 25px
+    rgba(99, 102, 241, 0.15);
+}
+
+
+/* SELECT FOCUS */
+
+#choix:focus {
+
+  border-color: #a5b4fc;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+
+    0 0 0 4px
+    rgba(99, 102, 241, 0.12),
+
+    0 0 30px
+    rgba(99, 102, 241, 0.18);
+}
+
+
+/* OPTIONS */
+
+#choix option {
+
+  background: #0f172a;
+
+  color: white;
+}
+
+
+/* =========================================================
+   DICE CONTAINER
+   ========================================================= */
+
+.dice-container {
+
+  width: 205px;
+
+  height: 205px;
+
+  margin: 32px auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  position: relative;
+
+  background:
+
+    radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.08),
+      rgba(15, 23, 42, 0.9)
+    );
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.22);
+
+  border-radius: 28px;
+
+  box-shadow:
+
+    inset 0 0 40px
+    rgba(0, 0, 0, 0.45),
+
+    0 15px 40px
+    rgba(0, 0, 0, 0.35);
+
+  animation:
+    diceContainerAppear 0.8s ease;
+}
+
+
+/* =========================================================
+   DICE GLOW
+   ========================================================= */
+
+.dice-container::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+
+  height: 150px;
+
+  border-radius: 50%;
+
+  background: #6366f1;
+
+  filter: blur(70px);
+
+  opacity: 0.13;
+
+  animation:
+    diceGlow 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   DICE IMAGE
+   ========================================================= */
+
+#imageDe {
+
+  width: 165px;
+
+  height: 165px;
+
+  object-fit: contain;
+
+  position: relative;
+
+  z-index: 2;
+
+  filter:
+
+    drop-shadow(
+      0 15px 15px
+      rgba(0, 0, 0, 0.45)
+    )
+
+    drop-shadow(
+      0 0 15px
+      rgba(129, 140, 248, 0.15)
+    );
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+
+  animation:
+    diceAppear 0.5s ease;
+}
+
+
+/* DICE HOVER */
+
+#imageDe:hover {
+
+  transform:
+    scale(1.08)
+    rotate(3deg);
+
+  filter:
+
+    drop-shadow(
+      0 20px 20px
+      rgba(0, 0, 0, 0.5)
+    )
+
+    drop-shadow(
+      0 0 30px
+      rgba(129, 140, 248, 0.35)
+    );
+}
+
+
+/* =========================================================
+   RESULT
+   ========================================================= */
+
+.result {
+
+  padding: 15px;
+
+  margin-bottom: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.9),
+      rgba(30, 41, 59, 0.65)
+    );
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.16);
+
+  border-radius: 14px;
+
+  color: var(--text-muted);
+
+  font-size: 15px;
+
+  box-shadow:
+    inset 0 1px 0
+    rgba(255,255,255,0.03);
+
+  transition: 0.3s;
+}
+
+
+/* RESULT HOVER */
+
+.result:hover {
+
+  border-color:
+    rgba(129, 140, 248, 0.4);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px
+    rgba(0,0,0,0.2);
+}
+
+
+/* RESULT NUMBER */
+
+.result strong {
+
+  margin-left: 8px;
+
+  font-size: 26px;
+
+  color: #a5b4fc;
+
+  text-shadow:
+    0 0 15px
+    rgba(129, 140, 248, 0.5);
+}
+
+
+/* =========================================================
+   COUNTER
+   ========================================================= */
+
+.counter-box {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 15px;
+
+  margin-bottom: 20px;
+
+  background:
+    rgba(15, 23, 42, 0.7);
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.14);
+
+  border-radius: 14px;
+
+  color: var(--text-muted);
+
+  transition: 0.3s;
+}
+
+
+/* COUNTER HOVER */
+
+.counter-box:hover {
+
+  border-color:
+    rgba(34, 211, 238, 0.35);
+
+  box-shadow:
+    0 0 25px
+    rgba(34, 211, 238, 0.06);
+}
+
+
+/* COUNTER NUMBER */
+
+#compteur {
+
+  min-width: 35px;
+
+  color: #67e8f9;
+
+  font-size: 26px;
+
+  font-weight: 800;
+
+  text-shadow:
+    0 0 15px
+    rgba(34, 211, 238, 0.45);
+
+  animation:
+    counterPulse 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   PLAY BUTTON
+   ========================================================= */
+
+.play-button {
+
+  width: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #6366f1,
+      #8b5cf6,
+      #a855f7
+    );
+
+  background-size: 200% 200%;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow:
+
+    0 10px 30px
+    rgba(99, 102, 241, 0.3),
+
+    inset 0 1px 0
+    rgba(255,255,255,0.2);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  animation:
+    buttonGradient 4s ease infinite;
+}
+
+
+/* BUTTON LIGHT */
+
+.play-button::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -100%;
+
+  width: 60%;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.35),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition: 0.6s;
+}
+
+
+/* BUTTON HOVER */
+
+.play-button:hover {
+
+  transform:
+    translateY(-3px)
+    scale(1.01);
+
+  box-shadow:
+
+    0 15px 40px
+    rgba(99, 102, 241, 0.45),
+
+    0 0 30px
+    rgba(168, 85, 247, 0.2);
+}
+
+
+.play-button:hover::before {
+
+  left: 140%;
+}
+
+
+/* BUTTON CLICK */
+
+.play-button:active {
+
+  transform:
+    translateY(0)
+    scale(0.98);
+
+  box-shadow:
+    0 5px 15px
+    rgba(99, 102, 241, 0.25);
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+#message {
+
+  min-height: 55px;
+
+  margin-top: 20px;
+
+  padding: 15px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.85),
+      rgba(30, 41, 59, 0.65)
+    );
+
+  border: 1px solid
+    rgba(148, 163, 184, 0.12);
+
+  border-radius: 14px;
+
+  color: #cbd5e1;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  box-shadow:
+    inset 0 1px 0
+    rgba(255,255,255,0.03);
+
+  transition: 0.3s;
+}
+
+
+/* =========================================================
+   VICTORY OVERLAY
+   ========================================================= */
+
+.victory-overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.12),
+      rgba(2, 6, 23, 0.88)
+    );
+
+  backdrop-filter: blur(15px);
+
+  -webkit-backdrop-filter: blur(15px);
+
+  z-index: 1000;
+
+  animation:
+    overlayAppear 0.3s ease;
+}
+
+
+/* =========================================================
+   VICTORY BOX
+   ========================================================= */
+
+.victory-box {
+
+  width: 410px;
+
+  max-width: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 45px 35px;
+
+  text-align: center;
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(30, 41, 59, 0.96),
+      rgba(15, 23, 42, 0.98)
+    );
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.35);
+
+  border-radius: 28px;
+
+  box-shadow:
+
+    0 30px 100px
+    rgba(0,0,0,0.75),
+
+    0 0 80px
+    rgba(99,102,241,0.2);
+
+  animation:
+    victoryAnimation
+    0.55s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+/* VICTORY BORDER */
+
+.victory-box::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6366f1,
+      #a855f7,
+      #22d3ee,
+      #ec4899
+    );
+
+  background-size: 300% 100%;
+
+  animation:
+    borderAnimation 3s linear infinite;
+}
+
+
+/* =========================================================
+   VICTORY ICON
+   ========================================================= */
+
+.victory-icon {
+
+  font-size: 70px;
+
+  margin-bottom: 15px;
+
+  display: inline-block;
+
+  filter:
+    drop-shadow(
+      0 0 20px
+      rgba(250, 204, 21, 0.35)
+    );
+
+  animation:
+    trophyAnimation 1s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+/* =========================================================
+   VICTORY TITLE
+   ========================================================= */
+
+.victory-box h2 {
+
+  font-size: 38px;
+
+  margin-bottom: 15px;
+
+  font-weight: 900;
+
+  background:
+    linear-gradient(
+      90deg,
+      #facc15,
+      #fb923c,
+      #f472b6
+    );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+
+  text-shadow:
+    0 0 25px
+    rgba(250, 204, 21, 0.12);
+}
+
+
+/* =========================================================
+   VICTORY MESSAGE
+   ========================================================= */
+
+.victory-box p {
+
+  color: #cbd5e1;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+
+  margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.close-button {
+
+  padding: 14px 35px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1,
+      #a855f7
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px
+    rgba(99,102,241,0.3);
+
+  transition:
+    0.3s ease;
+}
+
+
+.close-button:hover {
+
+  transform:
+    translateY(-3px)
+    scale(1.03);
+
+  box-shadow:
+
+    0 15px 40px
+    rgba(99,102,241,0.45),
+
+    0 0 25px
+    rgba(168,85,247,0.2);
+}
+
+
+.close-button:active {
+
+  transform:
+    translateY(0)
+    scale(0.98);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+
+/* GAME */
+
+@keyframes gameAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(30px)
+      scale(0.96);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* TITLE */
+
+@keyframes titleGradient {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 250% 50%;
+  }
+}
+
+
+/* BORDER */
+
+@keyframes borderAnimation {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* BACKGROUND LIGHT */
+
+@keyframes floatingLight {
+
+  0%,
+  100% {
+
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+
+  50% {
+
+    transform:
+      translate(50px, -40px)
+      scale(1.15);
+  }
+}
+
+
+/* DICE */
+
+@keyframes diceAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      scale(0.6)
+      rotate(-10deg);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      scale(1)
+      rotate(0);
+  }
+}
+
+
+/* DICE CONTAINER */
+
+@keyframes diceContainerAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      scale(0.85);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      scale(1);
+  }
+}
+
+
+/* DICE GLOW */
+
+@keyframes diceGlow {
+
+  0%,
+  100% {
+
+    opacity: 0.08;
+
+    transform: scale(0.9);
+  }
+
+  50% {
+
+    opacity: 0.18;
+
+    transform: scale(1.15);
+  }
+}
+
+
+/* COUNTER */
+
+@keyframes counterPulse {
+
+  0%,
+  100% {
+
+    transform: scale(1);
+  }
+
+  50% {
+
+    transform: scale(1.06);
+  }
+}
+
+
+/* BUTTON */
+
+@keyframes buttonGradient {
+
+  0% {
+
+    background-position: 0% 50%;
+  }
+
+  50% {
+
+    background-position: 100% 50%;
+  }
+
+  100% {
+
+    background-position: 0% 50%;
+  }
+}
+
+
+/* OVERLAY */
+
+@keyframes overlayAppear {
+
+  from {
+
+    opacity: 0;
+  }
+
+  to {
+
+    opacity: 1;
+  }
+}
+
+
+/* VICTORY */
+
+@keyframes victoryAnimation {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(40px)
+      scale(0.75)
+      rotateX(15deg);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotateX(0);
+  }
+}
+
+
+/* TROPHY */
+
+@keyframes trophyAnimation {
+
+  0% {
+
+    transform:
+      scale(0)
+      rotate(-20deg);
+  }
+
+  60% {
+
+    transform:
+      scale(1.2)
+      rotate(8deg);
+  }
+
+  100% {
+
+    transform:
+      scale(1)
+      rotate(0);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  #root {
+
+    padding: 20px 12px;
+  }
+
+
+  .game {
+
+    width: 100%;
+
+    padding: 32px 20px;
+
+    border-radius: 24px;
+  }
+
+
+  .game h1 {
+
+    font-size: 30px;
+  }
+
+
+  .subtitle {
+
+    font-size: 14px;
+  }
+
+
+  .dice-container {
+
+    width: 175px;
+
+    height: 175px;
+
+    margin: 25px auto;
+  }
+
+
+  #imageDe {
+
+    width: 140px;
+
+    height: 140px;
+  }
+
+
+  .victory-box {
+
+    padding: 38px 25px;
+
+    border-radius: 24px;
+  }
+
+
+  .victory-icon {
+
+    font-size: 55px;
+  }
+
+
+  .victory-box h2 {
+
+    font-size: 31px;
+  }
+
+
+  .victory-box p {
+
+    font-size: 15px;
+  }
+}
+
+
+/* =========================================================
+   REDUCTION DES ANIMATIONS
+   POUR LES UTILISATEURS QUI LE DEMANDENT
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
